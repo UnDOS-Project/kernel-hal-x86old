@@ -1,0 +1,23 @@
+name: Build legacy x86 HAL
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: workspace/kernel-hal-x86-old
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: UnDOS-Project/toolchain
+          token: ${{ secrets.UNDOS_DEPENDENCY_TOKEN }}
+          path: workspace/toolchain
+          persist-credentials: false
+      - uses: ./workspace/toolchain/.github/actions/build-component
+        with:
+          component: kernel-hal-x86-old
+          dependency-token: ${{ secrets.UNDOS_DEPENDENCY_TOKEN }}
