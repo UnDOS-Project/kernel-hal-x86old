@@ -12,9 +12,10 @@ Machines without CPUID, including 386 systems, report FPU support unavailable:
 legacy detection and IRQ13 error handling are not implemented. MMX and SSE
 state are not managed. User-mode x87 exceptions terminate the process.
 
-The build requires sibling `kernel/` and `undos-abi/` directories and the i686
-cross-toolchain. The `kernel/` directory can contain the kernel header release.
-From the parent directory, run:
+For standalone development, use the [CLion Docker presets](Docs/CLion.md).
+CMake downloads pinned dependencies when sibling directories are absent.
+For an offline build with sibling `kernel/` and `undos-abi/` directories,
+run from the parent directory. The kernel directory can contain its header release:
 
 ```sh
 docker run --rm --pull always --network=none \

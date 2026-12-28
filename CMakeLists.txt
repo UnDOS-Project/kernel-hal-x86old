@@ -1,12 +1,17 @@
 cmake_minimum_required(VERSION 3.27)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+include(cmake/Dependencies.cmake)
+if (NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "${UNDOS_KERNEL_SOURCE_DIR}/cmake/i686-toolchain.cmake"
+            CACHE FILEPATH "Kernel cross-toolchain")
+endif ()
 project(UnDOSHalX86Old VERSION 0.0.1 LANGUAGES C CXX ASM)
 
-include(../kernel/cmake/Project.cmake)
-include(../kernel/cmake/AddHal.cmake)
-add_subdirectory(../undos-abi ABI)
-add_subdirectory(../kernel/KStd KStd)
-add_subdirectory(../kernel/API API)
+include("${UNDOS_KERNEL_SOURCE_DIR}/cmake/Project.cmake")
+include("${UNDOS_KERNEL_SOURCE_DIR}/cmake/AddHal.cmake")
+add_subdirectory("${UNDOS_ABI_SOURCE_DIR}" ABI)
+add_subdirectory("${UNDOS_KERNEL_SOURCE_DIR}/KStd" KStd)
+add_subdirectory("${UNDOS_KERNEL_SOURCE_DIR}/API" API)
 
 # Match the kernel's stack-frame limit.
 target_compile_options(undos_warnings INTERFACE
