@@ -106,8 +106,11 @@ void remap_pic() noexcept {
 }
 
 // Vector 32: The System PIT Timer (IRQ 0)
-[[gnu::interrupt]] void pit_irq_handler(stack_frame *f) {
+[[gnu::interrupt]] void pit_irq_handler(stack_frame *stub) {
   begin_hardware_interrupt();
+  // hal_x86_irq_stub_0 calls this through a kernel frame of its own. The frame
+  // of the interrupted code is above the four segment registers it saved.
+  const auto *f = reinterpret_cast<const stack_frame *>(reinterpret_cast<const uint32_t *>(stub + 1) + 4);
   // Ring 3 and virtual-8086 code are both user mode; V86 frames carry a
   // real-mode CS whose low bits are not a privilege level.
   constexpr uint32_t kEflagsVm = 1u << 17;
